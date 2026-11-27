@@ -2,7 +2,7 @@
  * Microsoft SSO as epiplan does it: the saved browser session (storageState; epiplan's
  * session.json works as is) is replayed headless to get fresh tokens. Treat it like a password.
  */
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from "node:fs";
 import type { BrowserType } from "playwright-core";
 import type { TokenPair } from "./tokens.ts";
 
@@ -19,6 +19,7 @@ export interface SsoOptions {
 type StorageState = { cookies: unknown[]; origins: { origin: string; localStorage: { name: string; value: string }[] }[] };
 
 export function readSession(file: string): StorageState {
+  if (statSync(file).mode & 0o077) throw new Error(`${file} is readable by others: chmod 600 it`);
   const s = JSON.parse(readFileSync(file, "utf8")) as StorageState;
   if (!Array.isArray(s.cookies) || !Array.isArray(s.origins)) throw new Error(`${file}: not a browser session (storageState)`);
   return s;
