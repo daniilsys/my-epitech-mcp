@@ -115,6 +115,7 @@ describe("projects", () => {
     const out = await ep.projects();
     assert.equal(out.length, 1);
     assert.equal(out[0]!.days_left, 7);
+    assert.equal(out[0]!.time_left, "7 j 6 h");
     assert.deepEqual(out[0]!.group, { size: 2, min: 1, max: 2 });
     assert.deepEqual(out[0]!.last_moulinette, { date: "2026-11-26 20:05", tests: "3/4", flags: [] });
     assert.ok(api.calls.some((c) => c.path === "/units/instances/projects" && c.query.includes("limit=100")), "limit is capped at 100");

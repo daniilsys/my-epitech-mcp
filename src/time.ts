@@ -37,3 +37,10 @@ export function parseLocal(s: string, tz: string): Date {
 export function daysUntil(isoDate: string, now: number): number {
   return Math.floor((new Date(isoDate).getTime() - now) / DAY_MS);
 }
+
+export function timeLeft(isoDate: string, now: number): string | null {
+  const ms = new Date(isoDate).getTime() - now;
+  if (ms <= 0) return null;
+  const h = Math.floor(ms / 3_600_000);
+  return h >= 24 ? `${Math.floor(h / 24)} j ${h % 24} h` : `${h} h ${Math.floor((ms % 3_600_000) / 60_000)} min`;
+}

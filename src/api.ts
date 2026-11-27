@@ -7,7 +7,7 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import type { EpitechClient } from "./client.ts";
 import type { AccessClaims } from "./tokens.ts";
-import { daysUntil, local, parseLocal } from "./time.ts";
+import { daysUntil, local, parseLocal, timeLeft } from "./time.ts";
 
 type Raw = any;
 
@@ -214,6 +214,7 @@ export class Epitech {
           start: this.l(p.startDate),
           end: this.l(p.endDate),
           days_left: state === "past" ? null : daysUntil(p.endDate, now),
+          time_left: state === "past" ? null : timeLeft(p.endDate, now),
           registration_closes: this.l(p.endRegistrationDate),
           group: { size: mine?.members?.length ?? null, min: p.groupSizeMin, max: p.groupSizeMax },
           repo_enabled: !!p.repoEnabled,
@@ -245,6 +246,7 @@ export class Epitech {
       start: this.l(p.startDate),
       end: this.l(p.endDate),
       days_left: daysUntil(p.endDate, this.now()),
+      time_left: timeLeft(p.endDate, this.now()),
       registration_closes: this.l(p.endRegistrationDate),
       group: { size: mine?.members?.length ?? null, min: p.groupSizeMin, max: p.groupSizeMax, i_am_leader: mine?.leaderLogin ? mine.leaderLogin === me : null, name: mine?.groupName || null },
       module_responsibles: (detail?.unitInstance?.responsibles ?? []).map((r: Raw) => `${r.firstname ?? ""} ${r.lastname ?? ""}`.trim()).filter(Boolean),
